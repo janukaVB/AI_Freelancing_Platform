@@ -1,0 +1,607 @@
+/* Layout styles */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #172b3a;
+  background: #c9d3df;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+header,
+footer {
+  background: #172b3a;
+  color: #e6ebf0;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 74px;
+}
+
+.brand {
+  font-size: 25px;
+  letter-spacing: -1px;
+  font-weight: 800;
+}
+
+.brand span {
+  color: #79beb5;
+}
+
+nav,
+.account {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+}
+
+nav a {
+  color: #d6dfe8;
+}
+
+.btn {
+  display: inline-block;
+  padding: 11px 19px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 14px;
+  border: 1px solid #52616b;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.white {
+  background: white;
+  color: #172b3a;
+  border-color: white;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 24px;
+}
+
+.shell {
+  width: 100%;
+  max-width: 1000px;
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  background: white;
+  border: 1px solid #bbc8d3;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 590px;
+}
+
+.intro {
+  background: #172b3a;
+  color: #e6ebf0;
+  padding: 46px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  color: #79beb5;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.8px;
+}
+
+.intro h1 {
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -1.8px;
+  margin: 20px 0 18px;
+}
+
+.intro p {
+  font-size: 15px;
+  color: #d6dfe8;
+  max-width: 300px;
+  margin: 0;
+}
+
+.points {
+  border-top: 1px solid #454545;
+  padding-top: 24px;
+  display: grid;
+  gap: 17px;
+}
+
+.point {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: #bbc8d3;
+}
+
+.point svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  color: #c5d9da;
+}
+
+.form-side {
+  padding: 48px 66px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.back {
+  font-size: 13px;
+  color: #52616b;
+  align-self: flex-start;
+  margin-bottom: 25px;
+}
+
+.back:hover,
+.inline-link:hover {
+  text-decoration: underline;
+}
+
+h2 {
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+  margin: 0 0 7px;
+}
+
+.sub {
+  font-size: 14px;
+  color: #52616b;
+  margin: 0 0 29px;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.control {
+  width: 100%;
+  height: 46px;
+  border: 1px solid #bbc8d3;
+  border-radius: 6px;
+  padding: 0 12px;
+  background: #e6ebf0;
+  color: #172b3a;
+  font-size: 14px;
+}
+
+.control::placeholder {
+  color: #52616b;
+}
+
+.control:focus {
+  outline: 2px solid #52616b;
+  outline-offset: 2px;
+}
+
+.password {
+  position: relative;
+}
+
+.password input {
+  padding-right: 53px;
+}
+
+.toggle {
+  position: absolute;
+  right: 5px;
+  top: 4px;
+  height: 38px;
+  width: 48px;
+  border: none;
+  background: transparent;
+  color: #52616b;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.toggle svg {
+  width: 19px;
+  height: 19px;
+}
+
+.options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  margin: 2px 0 23px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: normal;
+  color: #52616b;
+}
+
+.remember input {
+  accent-color: #172b3a;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+
+.inline-link {
+  font-weight: bold;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: #172b3a;
+  font-size: inherit;
+}
+
+.submit {
+  width: 100%;
+  border: 1px solid #172b3a;
+  background: #172b3a;
+  color: #e6ebf0;
+  padding: 13px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.submit:hover {
+  background: #2b4052;
+}
+
+.register {
+  border-top: 1px solid #bbc8d3;
+  padding-top: 22px;
+  margin: 26px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: #52616b;
+}
+
+.notice {
+  font-size: 12px;
+  color: #52616b;
+  margin: 12px 0 0;
+  padding: 10px;
+  background: #c9d3df;
+  border-radius: 6px;
+}
+
+.notice[hidden] {
+  display: none;
+}
+
+footer {
+  padding: 23px 0;
+  color: #b0c0cd;
+  font-size: 12px;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+}
+
+.foot .brand {
+  font-size: 20px;
+  color: white;
+}
+
+.footlinks {
+  display: flex;
+  gap: 18px;
+}
+
+.footlinks button {
+  border: 0;
+  background: transparent;
+  color: #b0c0cd;
+  padding: 0;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #176b65;
+  outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+  .nav {
+    flex-wrap: wrap;
+    padding-block: 15px;
+    gap: 12px;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    gap: 18px;
+  }
+
+  .account {
+    gap: 12px;
+  }
+
+  .shell {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+
+  .intro {
+    padding: 30px;
+  }
+
+  .intro h1 {
+    font-size: 34px;
+    margin: 12px 0;
+  }
+
+  .points {
+    display: none;
+  }
+
+  .form-side {
+    padding: 32px;
+  }
+
+  .main {
+    padding: 30px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wrap {
+    padding-inline: 18px;
+  }
+
+  .brand {
+    font-size: 22px;
+  }
+
+  .account .btn {
+    padding: 7px 12px;
+  }
+
+  .form-side {
+    padding: 25px;
+  }
+
+  .intro {
+    padding: 26px;
+  }
+
+  .intro h1 {
+    font-size: 30px;
+  }
+
+  .foot {
+    flex-wrap: wrap;
+  }
+
+  .options {
+    font-size: 12px;
+  }
+}
+
+/* Approved colour palette, applied to public pages. */
+
+body {
+  background: var(--background);
+  color: var(--text);
+}
+
+header,
+footer,
+.hero,
+.intro,
+.cta {
+  background: var(--navy);
+  color: var(--surface);
+}
+
+header nav a,
+footer,
+.hero p,
+.intro p,
+.intro .point,
+.cta p {
+  color: #d6dfe8;
+}
+
+header nav a.active,
+header nav a[aria-current="page"],
+.eyebrow {
+  color: var(--teal);
+}
+
+.btn,
+.submit,
+.white,
+.num,
+.chip[aria-pressed="true"] {
+  background: var(--teal);
+  color: var(--navy);
+  border-color: var(--teal);
+}
+
+.btn:hover,
+.submit:hover {
+  background: #9bc9c6;
+  opacity: 1;
+}
+
+.btn.outline,
+.details,
+.chip:not([aria-pressed="true"]) {
+  background: var(--surface);
+  color: var(--link);
+  border-color: var(--border);
+}
+
+.hero .btn:not(.white) {
+  background: transparent;
+  color: var(--teal);
+  border-color: var(--teal);
+}
+
+.hero .search .btn {
+  background: var(--teal);
+  color: var(--navy);
+}
+
+.control,
+.search,
+.search input,
+.filtergroup select,
+.sort select {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.shell,
+.card,
+.filters,
+.project,
+.categories,
+.section:not(.grey),
+.panel,
+.notice,
+dialog {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.hero .panel {
+  background: var(--navy);
+  border-color: #465b6d;
+  color: var(--surface);
+}
+
+.hero .mini,
+.cover:not(.light) {
+  background: #2b4052;
+  border-color: #465b6d;
+  color: var(--surface);
+}
+
+.hero .mini small,
+.cover p {
+  color: #d6dfe8;
+}
+
+.cover.light {
+  background: #d6dfe8;
+  color: var(--text);
+}
+
+.cover small {
+  color: var(--teal);
+}
+
+.cover.light small {
+  color: var(--link);
+}
+
+.grey,
+.market {
+  background: var(--background);
+}
+
+.service,
+.project,
+.panel,
+.card,
+.filters {
+  border-color: var(--border);
+}
+
+.symbol,
+.tag,
+.category,
+.avatar,
+.role input:checked + .role-content {
+  background: var(--tint);
+  color: var(--text);
+}
+
+.all,
+.bottom a,
+.back,
+.inline-link,
+.toggle,
+.reset,
+.details,
+.breadcrumb a {
+  color: var(--link);
+}
+
+.register,
+.sub,
+.small,
+.muted,
+.description,
+.profile,
+.meta,
+.posted,
+.company,
+.note {
+  color: var(--secondary);
+}
+
+.status .dot {
+  background: var(--chart);
+}
