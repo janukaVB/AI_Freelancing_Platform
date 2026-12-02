@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1"
+    />
+
+    <title>ProLancelk | Explore AI Services</title>
+
+    <link href="../assets/css/theme.css" rel="stylesheet" />
+    <link href="../assets/css/public-04.css" rel="stylesheet" />
+  </head>
+
+  <body data-page="04-public-services">
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="index.html">
+          ProLancelk<span>.</span>
+        </a>
+
+        <nav aria-label="Main navigation">
+          <a href="index.html">Home</a>
+
+          <a
+            href="services.html"
+            aria-current="page"
+            class="active"
+          >
+            Services
+          </a>
+
+          <a href="projects.html">Projects</a>
+          <a href="about.html">About</a>
+        </nav>
+
+        <div class="account">
+          <a href="login.html">Log in</a>
+
+          <a class="btn white" href="register.html">
+            Sign up
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <div class="eyebrow">FIND THE RIGHT EXPERTISE</div>
+
+          <h1>Explore AI services</h1>
+
+          <p>
+            Discover professional AI solutions from skilled freelancers.
+          </p>
+
+          <form class="search" id="searchform">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <circle cx="10" cy="10" r="6.5"></circle>
+              <path d="m15 15 5 5"></path>
+            </svg>
+
+            <input
+              id="search"
+              type="search"
+              placeholder="Try ‘chatbot’ or ‘data analysis’"
+              aria-label="Search services"
+            />
+
+            <button class="btn" type="submit">Search</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="categories">
+        <div class="wrap">
+          <h2>Browse by category</h2>
+          <div class="chips" id="categories"></div>
+        </div>
+      </section>
+
+      <section class="market">
+        <div class="wrap layout">
+          <aside class="filters" aria-label="Service filters">
+            <div class="filterhead">
+              <h2>Filters</h2>
+
+              <button class="reset" id="reset" type="button">
+                Clear all
+              </button>
+            </div>
+
+            <fieldset class="filtergroup">
+              <legend>Price range</legend>
+
+              <label>
+                <input
+                  type="radio"
+                  name="price"
+                  value="all"
+                  checked
+                />
+                Any price
+              </label>
+
+              <label>
+                <input type="radio" name="price" value="low" />
+                Under $100
+              </label>
+
+              <label>
+                <input type="radio" name="price" value="mid" />
+                $100 – $250
+              </label>
+
+              <label>
+                <input type="radio" name="price" value="high" />
+                Over $250
+              </label>
+            </fieldset>
+
+            <fieldset class="filtergroup">
+              <legend>Delivery time</legend>
+
+              <label>
+                <input
+                  type="radio"
+                  name="days"
+                  value="all"
+                  checked
+                />
+                Any time
+              </label>
+
+              <label>
+                <input type="radio" name="days" value="3" />
+                Up to 3 days
+              </label>
+
+              <label>
+                <input type="radio" name="days" value="7" />
+                Up to 7 days
+              </label>
+
+              <label>
+                <input type="radio" name="days" value="14" />
+                Up to 14 days
+              </label>
+            </fieldset>
+
+            <fieldset class="filtergroup">
+              <legend>Freelancer rating</legend>
+
+              <select id="rating" aria-label="Minimum rating">
+                <option value="0">Any rating</option>
+                <option value="4.5">4.5 and above</option>
+                <option value="4.8">4.8 and above</option>
+                <option value="5">5 stars</option>
+              </select>
+            </fieldset>
+          </aside>
+
+          <div>
+            <div class="resulthead">
+              <div>
+                <h2>Available services</h2>
+
+                <p
+                  class="muted"
+                  id="count"
+                  aria-live="polite"
+                ></p>
+              </div>
+
+              <label class="sort">
+                Sort by
+
+                <select id="sort">
+                  <option value="recommended">Recommended</option>
+                  <option value="price">Price: low to high</option>
+                  <option value="rating">Highest rated</option>
+                  <option value="days">Fastest delivery</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid" id="results"></div>
+
+            <p class="endnote" id="endnote"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <a class="brand" href="index.html">
+          ProLancelk<span>.</span>
+        </a>
+
+        <span>© 2026 ProLancelk.</span>
+
+        <div class="footlinks">
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="projects.html">Projects</a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="detail">
+      <div
+        class="eyebrow"
+        id="detailcategory"
+        style="color: #666"
+      ></div>
+
+      <h2 id="detailtitle"></h2>
+      <p id="detaildesc"></p>
+      <p id="detailmeta"></p>
+
+      <p>
+        Preview only — the complete service details page
+        will be designed separately.
+      </p>
+
+      <button class="btn" id="close" type="button">
+        Close preview
+      </button>
+    </dialog>
+
+    <script
+      defer
+      src="../assets/js/public-04.js"
+    ></script>
+  </body>
+</html>
