@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1"
+    />
+
+    <title>Payment Reports | ProLancelk</title>
+
+    <link href="../assets/css/theme.css" rel="stylesheet" />
+    <link href="../assets/css/workspace.css" rel="stylesheet" />
+  </head>
+
+  <body data-page="41-manager-payment-reports">
+    <div class="shell">
+      <aside class="side" id="sidebar">
+        <a class="brand" href="../Public/index.html">
+          <span
+            class="mark"
+            style="font-size:13px;font-weight:800;letter-spacing:0"
+          >
+            PL
+          </span>
+
+          ProLancelk
+          <span style="color:#878787">.</span>
+        </a>
+
+        <div class="workspace inline">
+          <span class="avatar">JC</span>
+
+          <div>
+            <strong>Jordan Chen</strong>
+            <div class="tiny">Platform manager</div>
+          </div>
+        </div>
+
+        <div class="navlabel">Manager workspace</div>
+
+        <nav>
+          <a class="side-link" href="dashboard.html">
+            <svg
+              aria-hidden="true"
+              class="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              viewBox="0 0 24 24"
+            >
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+
+            Overview
+          </a>
+
+          <a
+            class="side-link"
+            href="project-reports.html"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              viewBox="0 0 24 24"
+            >
+              <rect x="3" y="7" width="18" height="14" rx="2"></rect>
+              <path d="M8 7V4h8v3M3 12h18m-9 0v3"></path>
+            </svg>
+
+            Project reports
+          </a>
+
+          <a
+            class="side-link"
+            href="freelancer-reports.html"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              viewBox="0 0 24 24"
+            >
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M16 3a4 4 0 0 1 0 8"></path>
+            </svg>
+
+            Freelancer reports
+          </a>
+
+          <a
+            class="side-link"
+            href="client-reports.html"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              viewBox="0 0 24 24"
+            >
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21v-2a8 8 0 0 1 16 0v2"></path>
+            </svg>
+
+            Client reports
+          </a>
+
+          <a
+            class="side-link"
+            href="service-report.html"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              viewBox="0 0 24 24"
+            >
+              <path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"></path>
+            </svg>
+
+            Service reports
+          </a>
+
+          <a
+            class="side-link active"
+            href="payment-reports.html"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              viewBox="0 0 24 24"
+            >
+              <rect x="3" y="5" width="18" height="15" rx="2"></rect>
+              <path d="M21 10h-6v5h6M5 5l12-3v3"></path>
+            </svg>
+
+            Payment reports
+          </a>
+
+          <a
+            class="side-link"
+            href="revenue-analysis.html"
+          >
+            <svg
+              aria-hidden="true"
+              class="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              viewBox="0 0 24 24"
+            >
+              <path d="M4 3v18h17M8 17v-5m5 5V8m5 9V5"></path>
+            </svg>
+
+            Revenue analysis
+          </a>
+        </nav>
+
+        <div class="side-bottom">
+          <div class="navlabel">Account</div>
+
+          <a class="side-link" href="../Public/index.html">
+            <svg
+              aria-hidden="true"
+              class="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              viewBox="0 0 24 24"
+            >
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18"></path>
+            </svg>
+
+            Public website
+          </a>
+
+          <a class="side-link" href="../Public/login.html">
+            <svg
+              aria-hidden="true"
+              class="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              viewBox="0 0 24 24"
+            >
+              <path d="M10 4H4v16h6m5-13 5 5-5 5m-7-5h12"></path>
+            </svg>
+
+            Sign out
+          </a>
+        </div>
+      </aside>
+
+      <div class="mainarea">
+        <header class="topbar">
+          <div class="inline">
+            <button
+              id="mobilemenu"
+              class="btn secondary mobilemenu"
+              type="button"
+              aria-label="Toggle menu"
+            >
+              <svg
+                aria-hidden="true"
+                class="icon"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                viewBox="0 0 24 24"
+              >
+                <path d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+            </button>
+
+            <div class="crumb">
+              Manager /
+              <strong>Payment reports</strong>
+            </div>
+          </div>
+
+          <div class="topright">
+            <span class="searchmini">
+              <svg
+                aria-hidden="true"
+                class="icon"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                viewBox="0 0 24 24"
+              >
+                <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                <path d="m16 16 5 5"></path>
+              </svg>
+
+              <input
+                type="search"
+                placeholder="Search workspace"
+                aria-label="Search workspace"
+              />
+            </span>
+
+            <button
+              class="btn link"
+              type="button"
+              aria-label="Notifications"
+              data-demo="Notifications"
+            >
+              <svg
+                aria-hidden="true"
+                class="icon"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                viewBox="0 0 24 24"
+              >
+                <path d="M5 17h14l-2-3V9A5 5 0 0 0 7 9v5zm5 3h4"></path>
+              </svg>
+            </button>
+
+            <span class="avatar">JC</span>
+          </div>
+        </header>
+
+        <main class="content">
+          <div class="pagehead">
+            <div>
+              <div class="eyebrow">Workspace</div>
+              <h1>Payment reports</h1>
+
+              <p>
+                Monitor payment records
+                and outstanding balances.
+              </p>
+            </div>
+
+            <div class="actions">
+              <button
+                class="btn secondary"
+                type="button"
+                data-demo="Export report"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"></path>
+                </svg>
+
+                Export report
+              </button>
+            </div>
+          </div>
+
+          <div class="filterbar">
+            <select aria-label="Date range">
+              <option>Last 6 months</option>
+              <option>This month</option>
+              <option>All time</option>
+            </select>
+
+            <select aria-label="Category">
+              <option>All categories</option>
+              <option>Machine Learning</option>
+              <option>Generative AI</option>
+            </select>
+
+            <button
+              class="btn secondary"
+              type="button"
+              data-demo="Apply filters"
+            >
+              <svg
+                aria-hidden="true"
+                class="icon"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                viewBox="0 0 24 24"
+              >
+                <path d="M3 5h18l-7 8v6l-4 2v-8z"></path>
+              </svg>
+
+              Apply filters
+            </button>
+          </div>
+
+          <div class="grid g3">
+            <section class="card metric">
+              <div class="between">
+                <span class="metric-label">Total payments</span>
+
+                <span class="metric-icon">
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    viewBox="0 0 24 24"
+                  >
+                    <rect x="3" y="5" width="18" height="15" rx="2"></rect>
+                    <path d="M21 10h-6v5h6M5 5l12-3v3"></path>
+                  </svg>
+                </span>
+              </div>
+
+              <div class="metric-value">$18,420</div>
+              <div class="delta">All time</div>
+            </section>
+
+            <section class="card metric">
+              <div class="between">
+                <span class="metric-label">Paid amount</span>
+
+                <span class="metric-icon">
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="m5 12 4 4L19 6"></path>
+                  </svg>
+                </span>
+              </div>
+
+              <div class="metric-value">$16,840</div>
+              <div class="delta">Recorded paid</div>
+            </section>
+
+            <section class="card metric">
+              <div class="between">
+                <span class="metric-label">Outstanding</span>
+
+                <span class="metric-icon">
+                  <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7v5l3 2"></path>
+                  </svg>
+                </span>
+              </div>
+
+              <div class="metric-value">$1,580</div>
+              <div class="delta">Pending balances</div>
+            </section>
+          </div>
+
+          <div style="margin:18px 0">
+            <section class="card">
+              <div class="panel-head">
+                <h2>Payments recorded</h2>
+              </div>
+
+              <div
+                class="chart"
+                aria-label="Illustrative bar chart"
+              >
+                <div class="barcol">
+                  <div class="bar" style="height:34%"></div>
+                  <small>Jul</small>
+                </div>
+
+                <div class="barcol">
+                  <div class="bar" style="height:45%"></div>
+                  <small>Aug</small>
+                </div>
+
+                <div class="barcol">
+                  <div class="bar" style="height:60%"></div>
+                  <small>Sep</small>
+                </div>
+
+                <div class="barcol">
+                  <div class="bar" style="height:58%"></div>
+                  <small>Oct</small>
+                </div>
+
+                <div class="barcol">
+                  <div class="bar" style="height:75%"></div>
+                  <small>Nov</small>
+                </div>
+
+                <div class="barcol">
+                  <div class="bar" style="height:89%"></div>
+                  <small>Dec</small>
+                </div>
+              </div>
+
+              <div class="chartlegend">
+                <span>■ Sample monthly activity</span>
+              </div>
+            </section>
+          </div>
+
+          <section class="card table-card">
+            <div class="panel-head">
+              <h2>Detailed report</h2>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Payment ID</th>
+                    <th>Project</th>
+                    <th>Client</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr>
+                    <td>PAY-201</td>
+                    <td>AI customer support chatbot</td>
+                    <td>BrightDesk Solutions</td>
+                    <td>$300</td>
+                    <td>28 Nov 2026</td>
+                    <td>
+                      <span class="status good is-final">Paid</span>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>PAY-202</td>
+                    <td>Sales forecasting model</td>
+                    <td>Northstar Retail</td>
+                    <td>$400</td>
+                    <td>30 Nov 2026</td>
+                    <td>
+                      <span class="status wait">Pending</span>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>PAY-203</td>
+                    <td>Text sentiment dashboard</td>
+                    <td>Mosaic Labs</td>
+                    <td>$220</td>
+                    <td>25 Nov 2026</td>
+                    <td>
+                      <span class="status good is-final">Paid</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div
+              class="between"
+              style="padding:13px 17px"
+            >
+              <span class="tiny">Showing 3 sample records</span>
+              <span class="tiny">Page 1 of 1</span>
+            </div>
+          </section>
+
+          <p class="footnote">
+            Illustrative values for UI design only.
+            Actual totals and charts will come from MySQL queries,
+            views or stored procedures.
+          </p>
+        </main>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
+
+    <script
+      defer
+      src="../assets/js/workspace.js"
+    ></script>
+  </body>
+</html>

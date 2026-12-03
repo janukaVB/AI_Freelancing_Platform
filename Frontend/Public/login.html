@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>ProLancelk | Login</title>
+
+    <link href="../assets/css/theme.css" rel="stylesheet" />
+    <link href="../assets/css/public-02.css" rel="stylesheet" />
+  </head>
+
+  <body data-page="02-public-login">
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="index.html">
+          ProLancelk<span>.</span>
+        </a>
+
+        <nav aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="projects.html">Projects</a>
+          <a href="about.html">About</a>
+        </nav>
+
+        <div class="account">
+          <a
+            href="login.html"
+            aria-current="page"
+            style="font-weight: bold"
+          >
+            Login
+          </a>
+
+          <a class="btn white" href="register.html">
+            Register
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="shell">
+        <section class="intro" aria-label="About ProLancelk">
+          <div>
+            <div class="eyebrow">AI FREELANCING PLATFORM</div>
+
+            <h1>
+              Good work
+              <br />
+              starts here.
+            </h1>
+
+            <p>
+              Connect with AI professionals, discover projects
+              and manage your work in one place.
+            </p>
+          </div>
+
+          <div class="points">
+            <div class="point">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="7" width="18" height="14" rx="2"></rect>
+                <path d="M8 7V4h8v3M3 12h18"></path>
+              </svg>
+
+              Find and manage AI projects
+            </div>
+
+            <div class="point">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+              >
+                <circle cx="9" cy="8" r="3"></circle>
+                <path
+                  d="M3 20v-2a6 6 0 0 1 12 0v2M17 5a3 3 0 0 1 0 6M18 14a4 4 0 0 1 3 4v2"
+                ></path>
+              </svg>
+
+              Connect with skilled freelancers
+            </div>
+
+            <div class="point">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 4h16v16H4zM8 15l3-3 2 2 3-5"></path>
+              </svg>
+
+              Track work and payments
+            </div>
+          </div>
+        </section>
+
+        <section class="form-side" aria-labelledby="login-title">
+          <a class="back" href="index.html">
+            ← Back to home
+          </a>
+
+          <h2 id="login-title">Welcome back</h2>
+          <p class="sub">Log in to your ProLancelk account.</p>
+
+          <form id="loginForm">
+            <div class="field">
+              <label for="email">Email address</label>
+
+              <input
+                class="control"
+                id="email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+
+              <div class="password">
+                <input
+                  class="control"
+                  id="password"
+                  name="password"
+                  type="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
+
+                <button
+                  class="toggle"
+                  id="toggle"
+                  type="button"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"></path>
+                    <circle cx="12" cy="12" r="2.5"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="options">
+              <label class="remember">
+                <input name="remember" type="checkbox" />
+                Remember me
+              </label>
+
+              <button
+                class="inline-link"
+                type="button"
+                data-preview="Password recovery is not connected in this UI preview."
+              >
+                Forgot password?
+              </button>
+            </div>
+
+            <button class="submit" type="submit">
+              Log in
+            </button>
+
+            <p
+              class="notice"
+              id="notice"
+              role="status"
+              hidden
+            ></p>
+          </form>
+
+          <p class="register">
+            Don't have an account?
+            <a
+              class="inline-link"
+              href="register.html"
+            >
+              Create an account
+            </a>
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <a class="brand" href="index.html">
+          ProLancelk<span>.</span>
+        </a>
+
+        <span>© 2026 ProLancelk. All rights reserved.</span>
+
+        <div class="footlinks">
+          <button
+            type="button"
+            data-preview="Privacy information is not included in this preview."
+          >
+            Privacy
+          </button>
+
+          <button
+            type="button"
+            data-preview="Terms are not included in this preview."
+          >
+            Terms
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <script
+      defer
+      src="../assets/js/public-02.js"
+    ></script>
+  </body>
+</html>

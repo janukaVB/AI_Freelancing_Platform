@@ -1,0 +1,39 @@
+/* ProLancelk final PDF: shared colour tokens. */
+
+:root {
+  --navy: #172b3a;
+  --background: #c9d3df;
+  --surface: #e6ebf0;
+  --teal: #79beb5;
+  --link: #176b65;
+  --chart: #268f86;
+  --tint: #c5d9da;
+  --border: #bbc8d3;
+  --text: #172b3a;
+  --secondary: #52616b;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--link);
+}
