@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1"
+    />
+
+    <title>ProLancelk | Explore AI Projects</title>
+
+    <link href="../assets/css/theme.css" rel="stylesheet" />
+    <link href="../assets/css/public-06.css" rel="stylesheet" />
+  </head>
+
+  <body data-page="10-public-projects">
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="index.html">
+          ProLancelk<span>.</span>
+        </a>
+
+        <nav aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+
+          <a
+            href="projects.html"
+            aria-current="page"
+            class="active"
+          >
+            Projects
+          </a>
+
+          <a href="about.html">About</a>
+        </nav>
+
+        <div class="account">
+          <a href="login.html">Log in</a>
+
+          <a class="btn white" href="register.html">
+            Sign up
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <div class="eyebrow">
+            FIND YOUR NEXT OPPORTUNITY
+          </div>
+
+          <h1>Explore AI projects</h1>
+
+          <p>
+            Find meaningful AI projects, connect with clients
+            and put your skills to work.
+          </p>
+
+          <form class="search" id="searchform">
+            <svg
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <circle cx="10" cy="10" r="6.5"></circle>
+              <path d="m15 15 5 5"></path>
+            </svg>
+
+            <input
+              id="search"
+              type="search"
+              placeholder="Try ‘chatbot’, ‘Python’ or ‘computer vision’"
+              aria-label="Search projects"
+            />
+
+            <button class="btn" type="submit">
+              Search
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section class="categories">
+        <div class="wrap">
+          <h2>Browse by category</h2>
+          <div class="chips" id="categories"></div>
+        </div>
+      </section>
+
+      <section class="market">
+        <div class="wrap layout">
+          <aside
+            class="filters"
+            aria-label="Project filters"
+          >
+            <div class="filterhead">
+              <h2>Filters</h2>
+
+              <button
+                class="reset"
+                id="reset"
+                type="button"
+              >
+                Clear all
+              </button>
+            </div>
+
+            <fieldset class="filtergroup">
+              <legend>Project budget</legend>
+
+              <label>
+                <input
+                  type="radio"
+                  name="budget"
+                  value="all"
+                  checked
+                />
+                Any budget
+              </label>
+
+              <label>
+                <input
+                  type="radio"
+                  name="budget"
+                  value="low"
+                />
+                Under $250
+              </label>
+
+              <label>
+                <input
+                  type="radio"
+                  name="budget"
+                  value="mid"
+                />
+                $250 – $500
+              </label>
+
+              <label>
+                <input
+                  type="radio"
+                  name="budget"
+                  value="high"
+                />
+                Over $500
+              </label>
+            </fieldset>
+
+            <fieldset class="filtergroup">
+              <legend>Required skills</legend>
+
+              <label>
+                <input
+                  type="checkbox"
+                  name="skill"
+                  value="Python"
+                />
+                Python
+              </label>
+
+              <label>
+                <input
+                  type="checkbox"
+                  name="skill"
+                  value="TensorFlow"
+                />
+                TensorFlow
+              </label>
+
+              <label>
+                <input
+                  type="checkbox"
+                  name="skill"
+                  value="OpenCV"
+                />
+                OpenCV
+              </label>
+
+              <label>
+                <input
+                  type="checkbox"
+                  name="skill"
+                  value="NLP"
+                />
+                NLP
+              </label>
+
+              <label>
+                <input
+                  type="checkbox"
+                  name="skill"
+                  value="SQL"
+                />
+                SQL
+              </label>
+            </fieldset>
+
+            <fieldset class="filtergroup">
+              <legend>Application deadline</legend>
+
+              <select
+                id="deadline"
+                aria-label="Application deadline"
+              >
+                <option value="all">Any deadline</option>
+                <option value="7">Within 7 days</option>
+                <option value="14">Within 14 days</option>
+                <option value="30">Within 30 days</option>
+              </select>
+            </fieldset>
+          </aside>
+
+          <div>
+            <div class="resulthead">
+              <div>
+                <h2>Available projects</h2>
+
+                <p
+                  class="muted"
+                  id="count"
+                  aria-live="polite"
+                ></p>
+              </div>
+
+              <label class="sort">
+                Sort by
+
+                <select id="sort">
+                  <option value="new">Newest first</option>
+                  <option value="high">Highest budget</option>
+                  <option value="low">Lowest budget</option>
+                  <option value="deadline">Closing soon</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid" id="results"></div>
+
+            <p class="endnote" id="endnote"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <a class="brand" href="index.html">
+          ProLancelk<span>.</span>
+        </a>
+
+        <span>© 2026 ProLancelk.</span>
+
+        <div class="footlinks">
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="projects.html">Projects</a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="detail">
+      <div
+        class="eyebrow"
+        id="detailcategory"
+        style="color:#666"
+      ></div>
+
+      <h2 id="detailtitle"></h2>
+      <p id="detaildesc"></p>
+
+      <div class="dialogfacts" id="detailmeta"></div>
+
+      <p>
+        Design preview only. The full project details and
+        proposal submission pages will be created separately.
+      </p>
+
+      <button
+        class="btn"
+        id="close"
+        type="button"
+      >
+        Close preview
+      </button>
+    </dialog>
+
+    <script
+      defer
+      src="../assets/js/public-06.js"
+    ></script>
+  </body>
+</html>

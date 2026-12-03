@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+
+    <title>ProLancelk | Register</title>
+
+    <link href="../assets/css/theme.css" rel="stylesheet" />
+    <link href="../assets/css/public-03.css" rel="stylesheet" />
+  </head>
+
+  <body data-page="03-public-register">
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="index.html">
+          ProLancelk<span>.</span>
+        </a>
+
+        <nav aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="projects.html">Projects</a>
+          <a href="about.html">About</a>
+        </nav>
+
+        <div class="account">
+          <a href="login.html">Login</a>
+
+          <a
+            class="btn white"
+            href="register.html"
+            aria-current="page"
+          >
+            Register
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="shell">
+        <section class="intro" aria-label="About ProLancelk">
+          <div>
+            <div class="eyebrow">AI FREELANCING PLATFORM</div>
+
+            <h1>
+              Make good
+              <br />
+              work happen.
+            </h1>
+
+            <p>
+              Join a community of AI talent and clients.
+              Find the right people, or put your expertise to work.
+            </p>
+
+            <div class="mini">
+              <strong>One platform. Two ways to start.</strong>
+              <p>
+                Offer your AI skills as a freelancer or hire
+                professionals as a client.
+              </p>
+            </div>
+          </div>
+
+          <div class="points">
+            <div class="point">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="7" width="18" height="14" rx="2"></rect>
+                <path d="M8 7V4h8v3M3 12h18"></path>
+              </svg>
+
+              Discover AI projects and services
+            </div>
+
+            <div class="point">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="9" cy="8" r="3"></circle>
+
+                <path
+                  d="M3 20v-2a6 6 0 0 1 12 0v2M17 5a3 3 0 0 1 0 6M18 14a4 4 0 0 1 3 4v2"
+                ></path>
+              </svg>
+
+              Connect with the right people
+            </div>
+
+            <div class="point">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m5 12 4 4L19 6"></path>
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+              </svg>
+
+              Manage projects in one place
+            </div>
+          </div>
+        </section>
+
+        <section class="form-side" aria-labelledby="register-title">
+          <a class="back" href="index.html">
+            ← Back to home
+          </a>
+
+          <h2 id="register-title">Create your account</h2>
+
+          <p class="sub">
+            Choose how you want to use ProLancelk.
+          </p>
+
+          <form id="registerForm">
+            <fieldset>
+              <legend>Account type</legend>
+
+              <div class="roles">
+                <label class="role">
+                  <input
+                    type="radio"
+                    name="role"
+                    value="freelancer"
+                    required
+                    checked
+                  />
+
+                  <span class="role-content">
+                    <span class="role-icon">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <rect x="4" y="4" width="16" height="12" rx="2"></rect>
+                        <path d="M2 20h20M8 20l1-4h6l1 4"></path>
+                      </svg>
+                    </span>
+
+                    <strong>Freelancer</strong>
+                    <small>I want to find work</small>
+                  </span>
+                </label>
+
+                <label class="role">
+                  <input
+                    type="radio"
+                    name="role"
+                    value="client"
+                    required
+                  />
+
+                  <span class="role-content">
+                    <span class="role-icon">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <rect x="3" y="7" width="18" height="14" rx="2"></rect>
+                        <path d="M8 7V4h8v3M3 12h18"></path>
+                      </svg>
+                    </span>
+
+                    <strong>Client</strong>
+                    <small>I want to hire talent</small>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="name">Full name</label>
+
+              <input
+                class="control"
+                id="name"
+                name="name"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="email">Email address</label>
+
+              <input
+                class="control"
+                id="email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="password">Password</label>
+
+                <div class="password">
+                  <input
+                    class="control"
+                    id="password"
+                    name="password"
+                    type="password"
+                    placeholder="Create password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                  />
+
+                  <button
+                    class="toggle"
+                    type="button"
+                    data-toggle="password"
+                    aria-label="Show password"
+                    aria-pressed="false"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"></path>
+                      <circle cx="12" cy="12" r="2.5"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="confirm">Confirm password</label>
+
+                <div class="password">
+                  <input
+                    class="control"
+                    id="confirm"
+                    name="confirm"
+                    type="password"
+                    placeholder="Repeat password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                  />
+
+                  <button
+                    class="toggle"
+                    type="button"
+                    data-toggle="confirm"
+                    aria-label="Show confirm password"
+                    aria-pressed="false"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"></path>
+                      <circle cx="12" cy="12" r="2.5"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <p
+              class="helper"
+              style="margin-top: -8px; margin-bottom: 14px"
+            >
+              Use at least 8 characters.
+            </p>
+
+            <label class="terms">
+              <input type="checkbox" name="terms" required />
+
+              <span>
+                I agree to the
+
+                <button
+                  class="inline-link"
+                  type="button"
+                  data-preview="Terms of service are not included in this design preview."
+                >
+                  Terms of Service
+                </button>
+
+                and
+
+                <button
+                  class="inline-link"
+                  type="button"
+                  data-preview="Privacy policy is not included in this design preview."
+                >
+                  Privacy Policy
+                </button>.
+              </span>
+            </label>
+
+            <button class="submit" type="submit">
+              Create account
+            </button>
+
+            <p
+              class="notice"
+              id="notice"
+              role="status"
+              hidden
+            ></p>
+          </form>
+
+          <p class="register">
+            Already have an account?
+
+            <a class="inline-link" href="login.html">
+              Log in
+            </a>
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <a class="brand" href="index.html">
+          ProLancelk<span>.</span>
+        </a>
+
+        <span>
+          © 2026 ProLancelk. All rights reserved.
+        </span>
+
+        <div class="footlinks">
+          <button
+            type="button"
+            data-preview="Privacy information is not included in this preview."
+          >
+            Privacy
+          </button>
+
+          <button
+            type="button"
+            data-preview="Terms are not included in this preview."
+          >
+            Terms
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <script
+      defer
+      src="../assets/js/public-03.js"
+    ></script>
+  </body>
+</html>
