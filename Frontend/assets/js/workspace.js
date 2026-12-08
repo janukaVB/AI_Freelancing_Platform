@@ -450,7 +450,7 @@
   function chart(values, labels = []) {
     const c = qs(".chart");
     if (!c) return;
-    const original = c.firstElementChild?.cloneNode(true);
+    const original = qs(".barcol", c)?.cloneNode(true);
     c.replaceChildren();
     c.setAttribute("aria-label", "Live database chart");
     put(qs(".chartlegend"), "Live database records");
@@ -462,7 +462,7 @@
     values.forEach((v, i) => {
       const b = original?.cloneNode(true) || el("div", undefined, "barcol");
       if (!qs(".bar", b)) b.append(el("div", undefined, "bar"), el("small"));
-      qs(".bar", b).style.height = Math.max(1, (100 * v) / max) + "%";
+      qs(".bar", b).style.height = Math.max(0, (100 * v) / max) + "%";
       qs(".bar", b).title = String(v);
       put(qs("small", b), labels[i] || "");
       c.append(b);
@@ -1273,91 +1273,72 @@
       return;
     }
     if (role === "manager") {
-      let cols = projectCols;
-      if (page === "freelancer-reports.html")
-        cols = [
-          (r) => r.Freelancer_Name,
-          (r) => r.primary_skill || "—",
-          (r) => r.completed,
-          (r) => r.Average_Rating,
-          (r) => money(r.earnings),
-        ];
-      if (page === "client-reports.html")
-        cols = [
-          (r) => r.Organization_Name || r.Client_Contact_Name,
-          (r) => r.Total_Projects_Posted,
-          (r) => r.completed,
-          (r) => money(r.paid),
-          status,
-        ];
-      if (page === "service-report.html")
-        cols = [
-          (r) => r.Category || r.Service_Name,
-          (r) => r.active_services,
-          (r) => r.projects,
-          (r) => money(r.paid),
-        ];
-      if (page === "payment-reports.html") cols = payCols;
-      if (["revenue-analysis.html", "service-report.html"].includes(page)) {
-        qa("h1,h2,h3,th,.metric-label,.metric-title").forEach(x => { if (/revenue/i.test(x.textContent)) x.textContent = x.textContent.replace(/revenue/gi,"Paid volume"); });
-      }
-      if (page === "revenue-analysis.html")
-        cols = [(r) => r.month, (r) => r.projects, (r) => money(r.revenue), (r) => { const i = d.indexOf(r); return i && Number(d[i-1].revenue) ? ((Number(r.revenue)/Number(d[i-1].revenue)-1)*100).toFixed(1)+"%" : "—"; }];
-      liveTable(d, cols);
-      metrics(
-        page === "project-reports.html"
-          ? [
-              d.length,
-              d.filter((r) => r.status === "Completed").length,
-              d.length
-                ? Math.round(
-                    (d.filter((r) => r.status === "Completed").length /
-                      d.length) *
-                      100,
-                  ) + "%"
-                : "—",
-            ]
-          : page === "freelancer-reports.html"
-            ? [d.length, sum(d, "Total_Assigned_Projects"), "—"]
-            : page === "client-reports.html"
-              ? [d.length, sum(d, "Total_Projects_Posted"), "—"]
-              : page === "service-report.html"
-                ? [new Set(d.map((r) => r.Category)).size, "—", "—"]
-                : page === "payment-reports.html"
-                  ? [
-                      money(sum(d)),
-                      money(sum(d.filter((r) => r.status === "Completed"))),
-                      money(sum(d.filter((r) => r.status === "Pending"))),
-                    ]
-                  : [money(sum(d, "revenue")), "—", "—"],
-        ["Live records", "Live records where available", "Not calculated"],
-      );
-      chart(
-        d
-          .slice(0, 6)
-          .map((r) =>
-            Number(
-              r.revenue ??
-                r.amount ??
-                r.Total_Projects_Posted ??
-                r.Total_Assigned_Projects ??
-                r.Offering_Freelancers_Count ??
-                1,
-            ),
-          ),
-        d
-          .slice(0, 6)
-          .map((r) => r.month ?? r.Category ?? r.status ?? String(r.id ?? "")),
-      );
-      bindFilters(d);
-      unavailable(
-        "Apply filters",
-        "Advanced date and category filters are not implemented.",
-      );
-      qa(".filterbar select").forEach((x) => {
-        x.disabled = true;
-        x.title = "Advanced report filters are not implemented.";
+      const range = qs('.filterbar select[aria-label="Date range"]');
+      const category = qs('.filterbar select[aria-label="Category"]');
+      let current = d.items;
+      if (!Array.isArray(current) || !Array.isArray(d.categories)) throw new Error("Manager report backend update is missing.");
+      const setOptions = (select, options) => {
+        if (!select) return;
+        select.replaceChildren(...options.map(([value, name]) => {
+          const option = el("option", name); option.value = value; return option;
+        }));
+        select.disabled = false; select.removeAttribute("title");
+      };
+      setOptions(range, [["all","All time"],["six_months","Last 6 months"],["this_month","This month"]]);
+      setOptions(category, [["","All categories"],...d.categories.map(r=>[String(r.id),r.name])]);
+      const reportKind = page.replace(/-reports?\.html$/, "").replace("revenue-analysis.html", "revenue");
+      const kind = ({project:"projects",freelancer:"freelancers",client:"clients",service:"services",payment:"payments",revenue:"revenue"})[reportKind];
+      const draw = (items) => {
+        const completed = items.filter(r=>r.status === "Completed");
+        const group = (key, value = () => 1) => {
+          const grouped = new Map();
+          for (const r of items) {const k = key(r); grouped.set(k,(grouped.get(k)||0)+Number(value(r)||0));}
+          chart([...grouped.values()],[...grouped.keys()]);
+        };
+        const labels = (values) => qa('.metric-label').forEach((x,i)=>put(x,values[i]));
+        const notes = ["Filtered database records","Filtered database records","Filtered database records"];
+        if (kind === "projects") {
+          liveTable(items,projectCols);
+          metrics([items.length,completed.length,items.length?Math.round(completed.length/items.length*100)+"%":"—"],notes);
+          group(r=>r.status);
+        } else if (kind === "freelancers") {
+          liveTable(items,[(r)=>r.Freelancer_Name,(r)=>r.primary_skill||"—",(r)=>r.completed,(r)=>r.Average_Rating==null?"—":Number(r.Average_Rating).toFixed(2),(r)=>money(r.earnings)]);
+          const rated=items.filter(r=>r.Average_Rating!=null);
+          metrics([items.length,items.filter(r=>r.account_status==="Active").length,rated.length?(sum(rated,"Average_Rating")/rated.length).toFixed(2):"—"],notes);
+          group(r=>r.Freelancer_Name,r=>r.Total_Assigned_Projects);
+        } else if (kind === "clients") {
+          liveTable(items,[(r)=>r.Organization_Name||r.Client_Contact_Name,(r)=>r.Total_Projects_Posted,(r)=>r.completed,(r)=>money(r.paid),status]);
+          metrics([items.length,items.filter(r=>r.status==="Active").length,money(sum(items,"paid"))],notes);
+          const heading=qs('.chart')?.parentElement?.querySelector('h2'); if(heading) put(heading,"Projects posted by client");
+          group(r=>r.Organization_Name||r.Client_Contact_Name,r=>r.Total_Projects_Posted);
+        } else if (kind === "services") {
+          liveTable(items,[(r)=>r.Category,(r)=>r.active_services,(r)=>r.projects,(r)=>money(r.paid)]);
+          const top=[...items].sort((a,b)=>Number(b.projects)-Number(a.projects))[0];
+          metrics([items.length,sum(items,"active_services"),top&&Number(top.projects)>0?top.Category:"—"],["Selected categories","Current active listings (not date-filtered)","Most projects in period"]);
+          group(r=>r.Category,r=>r.projects);
+        } else if (kind === "payments") {
+          liveTable(items,payCols);
+          metrics([money(sum(items)),money(sum(completed)),money(sum(items.filter(r=>r.status==="Pending")))],notes);
+          group(r=>r.status,r=>r.amount);
+        } else if (kind === "revenue") {
+          const last=items.at(-1); const total=sum(items,"revenue"); const projectMonths=sum(items,"projects");
+          labels(["Total paid volume","Latest month paid volume","Avg paid per project-month"]);
+          liveTable(items,[(r)=>r.month,(r)=>r.projects,(r)=>money(r.revenue),(r)=>{const i=items.indexOf(r),prev=items[i-1];if(!prev||!Number(prev.revenue))return "—";const [y,m]=r.month.split('-').map(Number),[py,pm]=prev.month.split('-').map(Number);return y*12+m-py*12-pm===1?((Number(r.revenue)/Number(prev.revenue)-1)*100).toFixed(1)+"%":"—";}]);
+          metrics([money(total),last?money(last.revenue):"—",projectMonths?money(total/projectMonths):"—"],["Recorded paid payments, not commission",last?last.month:"No paid records","Paid volume / distinct project-months"]);
+          group(r=>r.month,r=>r.revenue);
+        }
+        if (["services","revenue"].includes(kind)) qa("h1,h2,h3,th,.metric-label,.metric-title").forEach(x=>{if(/revenue/i.test(x.textContent))x.textContent=x.textContent.replace(/revenue/gi,"Paid volume");});
+        current = items;
+      };
+      draw(current);
+      click("Apply filters", async () => {
+        range.disabled = category.disabled = true;
+        try {
+          const result = await get("page_data", {page:path,range:range.value,category:category.value});
+          draw(result.data.items);
+        } finally { range.disabled = category.disabled = false; }
       });
+      click("Export report", () => download(current));
       return;
     }
   }
